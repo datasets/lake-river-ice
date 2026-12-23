@@ -1,0 +1,660 @@
+{
+  "name": "lake-river-ice",
+  "title": "Lake and River Ice: Freeze and Thaw Dates",
+  "description": "Japan's Lake Suwa failed to freeze in 11 of the 20 winters from 2000 to 2019, against three known times in the 250 years before 1700. Freeze dates, thaw dates and days of ice at about 870 lake and river sites across the northern hemisphere.",
+  "keywords": [
+    "lake ice records",
+    "ice-on and ice-off dates",
+    "lake freeze dates",
+    "river ice breakup dates",
+    "Lake Suwa freeze record",
+    "Torne river ice breakup",
+    "ice phenology data",
+    "days of ice cover by lake",
+    "climate change lake ice",
+    "historical climate records"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "NSIDC names no licence for this dataset; CC BY 4.0 is the closest standard label, not NSIDC's own. Its terms: access is unrestricted and \"As a condition of using these data, you must cite the use of this data set.\" Cite: Benson, B., Magnuson, J. & Sharma, S. (2000). Global Lake and River Ice Phenology Database (G01377, Version 1). Boulder, Colorado USA. National Snow and Ice Data Center. https://doi.org/10.7265/N5W66HP8",
+      "path": "https://nsidc.org/data/g01377/versions/1"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Benson, B., Magnuson, J. & Sharma, S. (2000). Global Lake and River Ice Phenology Database (G01377, Version 1). National Snow and Ice Data Center",
+      "path": "https://doi.org/10.7265/N5W66HP8"
+    },
+    {
+      "title": "NSIDC user guide for G01377, Version 1",
+      "path": "https://nsidc.org/sites/default/files/g01377-v001-userguide_1_1.pdf"
+    },
+    {
+      "title": "Sharma, S. et al. (2016). Direct observations of ice seasonality reveal changes in climate over the past 320-570 years. Scientific Reports 6:25061 (which Lake Suwa years are reliable)",
+      "path": "https://doi.org/10.1038/srep25061"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-23"
+  },
+  "resources": [
+    {
+      "name": "freeze-thaw",
+      "path": "data/freeze-thaw.csv",
+      "title": "Freeze date, thaw date and days of ice for every site and winter in the source",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "lake_code",
+          "winter_start"
+        ],
+        "fields": [
+          {
+            "name": "lake_code",
+            "type": "string",
+            "description": "The source's code for the lake, river or measuring station."
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "description": "Name in the source, changed from capitals to ordinary case. Numbers in brackets are Finnish station numbers."
+          },
+          {
+            "name": "type",
+            "type": "string",
+            "description": "lake or river.",
+            "constraints": {
+              "enum": [
+                "lake",
+                "river"
+              ]
+            }
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country as the source gives it. Austria-Hungary is Lake Neusiedl; Russia-Estonia is Lake Peipus."
+          },
+          {
+            "name": "latitude",
+            "type": "number",
+            "description": "Latitude in decimal degrees north. Blank for three Finnish lakes."
+          },
+          {
+            "name": "longitude",
+            "type": "number",
+            "description": "Longitude in decimal degrees, west negative. Blank where the source gives none."
+          },
+          {
+            "name": "season",
+            "type": "string",
+            "description": "Winter, such as 1978-79."
+          },
+          {
+            "name": "winter_start",
+            "type": "integer",
+            "description": "Year in which the winter starts: 2017 is the winter of 2017-18."
+          },
+          {
+            "name": "froze",
+            "type": "string",
+            "description": "yes, no or unknown: whether the water froze over completely that winter. unknown means there is no reading, not that it stayed open.",
+            "constraints": {
+              "enum": [
+                "yes",
+                "no",
+                "unknown"
+              ]
+            }
+          },
+          {
+            "name": "ice_on",
+            "type": "date",
+            "description": "First day seen completely covered with ice. Blank if it did not freeze or the day is not known."
+          },
+          {
+            "name": "ice_off",
+            "type": "date",
+            "description": "Day of the last break-up before summer. For Russian rivers, the day the ice started to move. Blank if not known."
+          },
+          {
+            "name": "ice_off_day",
+            "type": "integer",
+            "description": "ice_off as a day count from 1 January of the year after winter_start (1 January is 1, 1 May is 121, or 122 in leap years). Calculated by DataHub."
+          },
+          {
+            "name": "ice_days",
+            "type": "integer",
+            "description": "Days completely covered with ice, leaving out thaws in mid-winter. 0 when froze is no; blank if not known."
+          },
+          {
+            "name": "flag",
+            "type": "string",
+            "description": "Our data checks, separated by semicolons. unreliable_date: Lake Suwa dates for 1682-83 to 1922-23, which the researchers do not trust. only_frozen_winters_listed: Lake Constance before 1963-64. day_unknown: the source gives a year but no day. check_date: a date that does not fit its winter. check_ice_days: more days of ice than between the two dates."
+          },
+          {
+            "name": "comment",
+            "type": "string",
+            "description": "Comment in the source."
+          }
+        ]
+      }
+    },
+    {
+      "name": "water-bodies",
+      "path": "data/water-bodies.csv",
+      "title": "The 868 lake and river records: place, size, years covered and overlaps between records",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "lake_code"
+        ],
+        "fields": [
+          {
+            "name": "lake_code",
+            "type": "string",
+            "description": "The source's code for the lake, river or measuring station."
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "description": "Name in the source, changed from capitals to ordinary case. Numbers in brackets are Finnish station numbers."
+          },
+          {
+            "name": "type",
+            "type": "string",
+            "description": "lake or river.",
+            "constraints": {
+              "enum": [
+                "lake",
+                "river"
+              ]
+            }
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country as the source gives it. Austria-Hungary is Lake Neusiedl; Russia-Estonia is Lake Peipus."
+          },
+          {
+            "name": "region",
+            "type": "string",
+            "description": "State, province or district in the source."
+          },
+          {
+            "name": "latitude",
+            "type": "number",
+            "description": "Latitude in decimal degrees north. Blank for three Finnish lakes."
+          },
+          {
+            "name": "longitude",
+            "type": "number",
+            "description": "Longitude in decimal degrees, west negative. Blank where the source gives none."
+          },
+          {
+            "name": "elevation_m",
+            "type": "number",
+            "description": "Height above sea level, metres."
+          },
+          {
+            "name": "mean_depth_m",
+            "type": "number",
+            "description": "Mean depth, metres."
+          },
+          {
+            "name": "max_depth_m",
+            "type": "number",
+            "description": "Maximum depth, metres. One negative value in the source is left blank."
+          },
+          {
+            "name": "surface_area_km2",
+            "type": "number",
+            "description": "Surface area, square kilometres."
+          },
+          {
+            "name": "first_season",
+            "type": "string",
+            "description": "First winter listed."
+          },
+          {
+            "name": "last_season",
+            "type": "string",
+            "description": "Last winter listed."
+          },
+          {
+            "name": "winters_listed",
+            "type": "integer",
+            "description": "Winters with a row in freeze-thaw.csv. Many records have gaps."
+          },
+          {
+            "name": "winters_frozen",
+            "type": "integer",
+            "description": "Winters in which it froze over."
+          },
+          {
+            "name": "winters_ice_free",
+            "type": "integer",
+            "description": "Winters in which it is recorded as not freezing over."
+          },
+          {
+            "name": "winters_unknown",
+            "type": "integer",
+            "description": "Winters marked unknown."
+          },
+          {
+            "name": "related_to",
+            "type": "string",
+            "description": "lake_code of a record this one overlaps with. Leave out rows with a value here to avoid counting a lake twice."
+          },
+          {
+            "name": "relation",
+            "type": "string",
+            "description": "duplicate: the same series again under another name or spelling. same_water_body: the same lake, with different dates. same_dates: another name, but nearly identical dates.",
+            "constraints": {
+              "enum": [
+                "duplicate",
+                "same_water_body",
+                "same_dates"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "lake-suwa-ice-free",
+      "path": "data/lake-suwa-ice-free.csv",
+      "title": "Lake Suwa, Japan: winters without a complete freeze, by period since 1443",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "first_winter"
+        ],
+        "fields": [
+          {
+            "name": "period",
+            "type": "string",
+            "description": "Winters covered, by the year each starts."
+          },
+          {
+            "name": "first_winter",
+            "type": "integer",
+            "description": "Year in which the first winter starts."
+          },
+          {
+            "name": "last_winter",
+            "type": "integer",
+            "description": "Year in which the last winter starts."
+          },
+          {
+            "name": "winters_known",
+            "type": "integer",
+            "description": "Winters with a reading."
+          },
+          {
+            "name": "winters_unknown",
+            "type": "integer",
+            "description": "Winters without a reading, left out of the percentage."
+          },
+          {
+            "name": "ice_free_winters",
+            "type": "integer",
+            "description": "Winters in which the lake did not freeze over."
+          },
+          {
+            "name": "ice_free_percent",
+            "type": "number",
+            "description": "ice_free_winters as a percentage of winters_known. Calculated by DataHub."
+          }
+        ]
+      }
+    },
+    {
+      "name": "torne-river-breakup",
+      "path": "data/torne-river-breakup.csv",
+      "title": "Torne river: day the ice broke up each spring, 1693 to 2013",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year of the spring."
+          },
+          {
+            "name": "ice_off",
+            "type": "date",
+            "description": "Day the ice broke up."
+          },
+          {
+            "name": "ice_off_day",
+            "type": "integer",
+            "description": "Day of the year: 1 May is 121, or 122 in leap years."
+          },
+          {
+            "name": "average_30_years",
+            "type": "number",
+            "description": "Average ice_off_day of this and the 29 springs before it. Blank before 1722. Calculated by DataHub."
+          }
+        ]
+      }
+    },
+    {
+      "name": "long-records",
+      "path": "data/long-records.csv",
+      "title": "Change in the ice season at the 43 sites with 100 years or more of nearly complete records",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "lake_code"
+        ],
+        "fields": [
+          {
+            "name": "lake_code",
+            "type": "string",
+            "description": "The source's code for the lake, river or measuring station."
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "description": "Name in the source, changed from capitals to ordinary case. Numbers in brackets are Finnish station numbers."
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country as the source gives it. Austria-Hungary is Lake Neusiedl; Russia-Estonia is Lake Peipus."
+          },
+          {
+            "name": "first_season",
+            "type": "string",
+            "description": "First winter with a known number of ice days."
+          },
+          {
+            "name": "last_season",
+            "type": "string",
+            "description": "Last winter with a known number of ice days."
+          },
+          {
+            "name": "winters_known",
+            "type": "integer",
+            "description": "Winters with a known number of ice days."
+          },
+          {
+            "name": "first_30_ice_days",
+            "type": "number",
+            "description": "Average days of ice in the first 30 known winters."
+          },
+          {
+            "name": "last_30_ice_days",
+            "type": "number",
+            "description": "Average days of ice in the last 30 known winters."
+          },
+          {
+            "name": "change_days",
+            "type": "number",
+            "description": "last_30_ice_days minus first_30_ice_days; negative means a shorter ice season."
+          },
+          {
+            "name": "trend_days_per_century",
+            "type": "number",
+            "description": "Trend over the whole record, days per 100 years (Theil-Sen slope: the median slope between all pairs of winters)."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "lake-suwa",
+      "title": "Lake Suwa did not freeze in 55% of winters from 2000 to 2019, up from about 1% before 1700",
+      "description": "Share of winters in which the Japanese lake did not freeze over completely, by period since 1443. Winters without a reading are left out. The last bar covers 20 winters, most others 50.",
+      "resources": [
+        "lake-suwa-ice-free"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "calculate": "toNumber(datum.ice_free_percent)",
+            "as": "pct"
+          },
+          {
+            "calculate": "toNumber(datum.first_winter)",
+            "as": "start"
+          },
+          {
+            "calculate": "replace(datum.period, '-', '–')",
+            "as": "label"
+          },
+          {
+            "calculate": "datum.ice_free_winters + ' of ' + datum.winters_known",
+            "as": "count"
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "label",
+            "type": "nominal",
+            "sort": {
+              "field": "start",
+              "op": "min"
+            },
+            "axis": {
+              "title": "Winters starting in",
+              "labelAngle": -40,
+              "ticks": false
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "bar"
+            },
+            "encoding": {
+              "y": {
+                "field": "pct",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Winters without a freeze (% of known winters)",
+                  "tickCount": 6
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    60
+                  ]
+                }
+              },
+              "color": {
+                "condition": {
+                  "test": "datum.start == 2000",
+                  "value": "#111827"
+                },
+                "value": "#8b929d"
+              },
+              "tooltip": [
+                {
+                  "field": "label",
+                  "title": "Winters starting in"
+                },
+                {
+                  "field": "count",
+                  "title": "Winters without a freeze"
+                },
+                {
+                  "field": "pct",
+                  "title": "Share (%)",
+                  "format": ".0f"
+                }
+              ]
+            }
+          },
+          {
+            "mark": {
+              "type": "text",
+              "dy": -7,
+              "fontSize": 12,
+              "color": "#111827"
+            },
+            "encoding": {
+              "y": {
+                "field": "pct",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "pct",
+                "type": "quantitative",
+                "format": ".0f"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "torne-breakup",
+      "title": "Ice on the Torne river broke up two weeks earlier by 2013 than around 1700",
+      "description": "Day the ice broke up each spring on the river between Sweden and Finland, 1693 to 2013. The 30-spring average moved from 21 May to 6 May.",
+      "resources": [
+        "torne-river-breakup"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.ice_off_day)",
+            "as": "single"
+          },
+          {
+            "calculate": "isValid(datum.average_30_years) && datum.average_30_years !== '' ? toNumber(datum.average_30_years) : null",
+            "as": "avg"
+          },
+          {
+            "fold": [
+              "single",
+              "avg"
+            ],
+            "as": [
+              "k",
+              "v"
+            ]
+          },
+          {
+            "filter": "isValid(datum.v)"
+          },
+          {
+            "calculate": "datum.k == 'avg' ? 'Average of the last 30 springs' : 'Each spring'",
+            "as": "series"
+          },
+          {
+            "calculate": "timeFormat(datetime(2001, 0, round(datum.v)), '%-d %B')",
+            "as": "dayname"
+          }
+        ],
+        "mark": {
+          "type": "line"
+        },
+        "encoding": {
+          "x": {
+            "field": "yr",
+            "type": "quantitative",
+            "axis": {
+              "title": "Year",
+              "format": "d",
+              "tickCount": 7
+            },
+            "scale": {
+              "domain": [
+                1690,
+                2015
+              ],
+              "nice": false
+            }
+          },
+          "y": {
+            "field": "v",
+            "type": "quantitative",
+            "axis": {
+              "title": "Day the ice broke up",
+              "values": [
+                121,
+                131,
+                141,
+                152,
+                162
+              ],
+              "labelExpr": "datum.value == 121 ? '1 May' : datum.value == 131 ? '11 May' : datum.value == 141 ? '21 May' : datum.value == 152 ? '1 June' : datum.value == 162 ? '11 June' : ''"
+            },
+            "scale": {
+              "domain": [
+                115,
+                163
+              ],
+              "nice": false,
+              "zero": false
+            }
+          },
+          "color": {
+            "field": "series",
+            "type": "nominal",
+            "title": null,
+            "scale": {
+              "domain": [
+                "Average of the last 30 springs",
+                "Each spring"
+              ],
+              "range": [
+                "#111827",
+                "#c3c8d0"
+              ]
+            },
+            "legend": {
+              "orient": "top"
+            }
+          },
+          "strokeWidth": {
+            "condition": {
+              "test": "datum.k == 'avg'",
+              "value": 2.6
+            },
+            "value": 1
+          },
+          "tooltip": [
+            {
+              "field": "series",
+              "title": "Series"
+            },
+            {
+              "field": "yr",
+              "title": "Year",
+              "format": "d"
+            },
+            {
+              "field": "dayname",
+              "title": "Ice broke up"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

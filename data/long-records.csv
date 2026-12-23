@@ -1,0 +1,44 @@
+lake_code,name,country,first_season,last_season,winters_known,first_30_ice_days,last_30_ice_days,change_days,trend_days_per_century
+DMR1,Lake Mendota,United States,1855-56,2018-19,164,118.0,86.1,-31.9,-16.9
+DMR2,Lake Monona,United States,1851-52,2018-19,165,119.0,89.0,-30.0,-20.8
+GW240,Orsasjon,Sweden,1872-73,2013-14,116,148.8,131.4,-17.4,-13.5
+GW369,Kallsjon,Sweden,1870-71,2013-14,127,146.7,123.0,-23.7,-20.0
+GW512,Gouta,Sweden,1870-71,2018-19,127,207.2,189.2,-18.0,-18.0
+GW592,Jukkasjarvi,Sweden,1899-00,2017-18,118,227.5,208.8,-18.8,-21.2
+JJM22,Shell Lake,United States,1905-06,2018-19,111,142.6,133.5,-9.1,-10.0
+JJM27,Lake Geneva,United States,1862-63,2018-19,155,103.0,61.8,-41.2,-18.8
+JJM33,Lake Superior at Bayfield,United States,1857-58,2018-19,157,117.6,61.5,-56.2,-32.9
+JK01,Oulujarvi,Finland,1854-55,2017-18,160,193.7,170.7,-23.0,-16.7
+JK02,Lake Kallavesi (4079),Finland,1833-34,2018-19,185,177.7,148.2,-29.6,-18.0
+JK03,Lake Nasijarvi (3568),Finland,1836-37,2018-19,182,155.5,124.4,-31.1,-19.2
+JK04,Lake Vesijarvi (1462),Finland,1885-86,2018-19,128,161.0,141.4,-19.7,-18.3
+JK05,Lake Paijanne (1463),Finland,1885-86,2018-19,128,155.2,131.2,-24.0,-20.0
+JK06,Muurasjarvi (1401),Finland,1909-10,2017-18,107,167.7,156.1,-11.6,-16.7
+JK07,Kalmarinjarvi (1417),Finland,1909-10,2016-17,103,166.5,160.4,-6.1,-8.3
+JK08,Summasjarvi (1419),Finland,1910-11,2016-17,106,164.9,155.5,-9.3,-14.5
+JK09,Pielavesi - Savia (1427),Finland,1891-92,2018-19,118,184.2,166.3,-17.9,-18.3
+JK10,Hankavesi - Rautalampi (1436),Finland,1909-10,2016-17,106,167.8,159.7,-8.1,-13.9
+JK11,Yla-Kivijarvi - Jurvala (1488),Finland,1909-10,2014-15,103,158.8,149.6,-9.2,-13.9
+JK12,Lappajarvi - Halkosaari (4703),Finland,1912-13,2018-19,102,164.8,155.8,-9.0,-9.5
+JK13,Kitusjarvi (3548),Finland,1913-14,2013-14,100,170.8,165.2,-5.6,-13.7
+JK14,Kukkia - Puutikkala (3512),Finland,1911-12,2016-17,102,159.1,151.3,-7.9,-15.2
+JK16,Ala-Kivijarvi - Yla-Munni (1489),Finland,1909-10,2012-13,94,164.0,157.5,-6.5,-10.8
+JK17,Ala-Rieveli (1468),Finland,1912-13,2015-16,101,151.3,143.2,-8.1,-12.0
+JK18,Vesijarvi - Lahti (1461),Finland,1908-09,2018-19,105,156.8,142.8,-13.9,-15.6
+JK19,Jaasjarvi - Hartola (1457),Finland,1909-10,2018-19,105,166.5,149.3,-17.3,-22.7
+JK21,Iisvesi (1433),Finland,1911-12,2017-18,101,170.5,159.6,-11.0,-14.3
+JK22,Paajarvi - Karstula (1415),Finland,1912-13,2017-18,103,178.1,161.2,-16.9,-23.7
+JK23,Kivijarvi - Saarenkyla (1407),Finland,1912-13,2017-18,103,180.0,161.7,-18.3,-25.0
+JK24,Saanijarvi (1403),Finland,1910-11,2014-15,97,184.2,169,-15.2,-21.3
+JK25,Haukivesi,Finland,1885-86,2018-19,120,169.1,147.7,-21.5,-18.4
+JK42,Rehja,Finland,1910-11,2018-19,91,177.8,166.2,-11.6,-18.6
+JK45,Visuvesi,Finland,1884-85,2018-19,123,165.9,141.6,-24.2,-19.1
+JK47,Simpelejarvi,Finland,1913-14,2018-19,105,163.7,152.0,-11.8,-12.8
+JK48,Ahtarinjarvi,Finland,1910-11,2017-18,107,162.3,159.5,-2.9,-6.9
+KMS10,George,United States,1907-08,2018-19,108,83.3,64.0,-19.3,-11.1
+KMS11,Mirror,United States,1903-04,2018-19,105,146.6,131.8,-14.9,-16.7
+KMS14,Otsego,United States,1849-50,2018-19,170,101.3,70.2,-31.1,-14.9
+LR2,Cazenovia,United States,1842-43,2017-18,143,121.1,98.6,-22.5,-13.2
+MINN2,Detroit,United States,1899-00,2018-19,106,154.3,145.4,-8.9,-10.8
+NG1,Lake Baikal,Russia,1868-69,2018-19,151,123.9,102.1,-21.8,-17.1
+RAA3,Grand Traverse Bay,United States,1850-51,2016-17,166,55.2,14.0,-41.2,-23.5
