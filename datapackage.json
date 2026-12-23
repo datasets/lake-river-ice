@@ -1,7 +1,7 @@
 {
   "name": "lake-river-ice",
   "title": "Lake and River Ice: Freeze and Thaw Dates",
-  "description": "Japan's Lake Suwa failed to freeze in 11 of the 20 winters from 2000 to 2019, against three known times in the 250 years before 1700. Freeze dates, thaw dates and days of ice at about 870 lake and river sites across the northern hemisphere.",
+  "description": "Japan's Lake Suwa failed to freeze in 11 of the 20 winters from 2000 to 2019, against 3 of the 245 winters on record before 1700. Freeze dates, thaw dates and days of ice for about 840 lakes and river sites across the northern hemisphere.",
   "keywords": [
     "lake ice records",
     "ice-on and ice-off dates",
@@ -133,7 +133,7 @@
           {
             "name": "flag",
             "type": "string",
-            "description": "Our data checks, separated by semicolons. unreliable_date: Lake Suwa dates for 1682-83 to 1922-23, which the researchers do not trust. only_frozen_winters_listed: Lake Constance before 1963-64. day_unknown: the source gives a year but no day. check_date: a date that does not fit its winter. check_ice_days: more days of ice than between the two dates."
+            "description": "Our data checks, separated by semicolons. unreliable_date: Lake Suwa dates for 1682-83 to 1922-23, which the researchers do not trust. only_frozen_winters_listed: Lake Constance before 1963-64. day_unknown: the source gives a year but no day. check_date: a date that does not fit its winter. check_ice_days: more days of ice than between the two dates, or none in a winter that has both dates."
           },
           {
             "name": "comment",
@@ -416,8 +416,8 @@
   "views": [
     {
       "name": "lake-suwa",
-      "title": "Lake Suwa did not freeze in 55% of winters from 2000 to 2019, up from about 1% before 1700",
-      "description": "Share of winters in which the Japanese lake did not freeze over completely, by period since 1443. Winters without a reading are left out. The last bar covers 20 winters, most others 50.",
+      "title": "Lake Suwa did not freeze in 55% of winters from 2000 to 2019, up from about 1% of recorded winters before 1700",
+      "description": "Share of winters in which the Japanese lake did not freeze over completely, by period since 1443. Winters without a reading are left out. The last bar covers 20 winters, most others 50. From 1994 the record is a shrine's alone; its own count for 1950 to 1993 was 32%.",
       "resources": [
         "lake-suwa-ice-free"
       ],

@@ -126,7 +126,7 @@ for r in ft:
         flags.append("day_unknown")
     if (on and not date(start, 8, 1) <= on <= date(start + 1, 7, 31)) or (on and off and off < on) or (off and not date(start, 8, 1) <= off <= date(start + 1, 8, 31)):
         flags.append("check_date")
-    if on and off and off >= on and days != "" and days > (off - on).days + 1:
+    if on and off and off >= on and days != "" and (days > (off - on).days + 1 or (days == 0 and off > on)):
         flags.append("check_ice_days")
     for kind, d in (("on", on), ("off", off)):
         if d:

@@ -15995,7 +15995,7 @@ KMS4,Chateaguay (Lower),lake,United States,44.84,-74.04,1992-93,1992,yes,1992-11
 KMS4,Chateaguay (Lower),lake,United States,44.84,-74.04,1993-94,1993,yes,1993-12-11,1994-04-26,116,136,,
 KMS4,Chateaguay (Lower),lake,United States,44.84,-74.04,1994-95,1994,yes,1994-11-27,1995-03-30,89,114,,
 KMS4,Chateaguay (Lower),lake,United States,44.84,-74.04,1995-96,1995,yes,1995-11-25,1996-04-26,117,153,,
-KMS4,Chateaguay (Lower),lake,United States,44.84,-74.04,1996-97,1996,yes,1996-11-25,1997-04-26,116,0,,
+KMS4,Chateaguay (Lower),lake,United States,44.84,-74.04,1996-97,1996,yes,1996-11-25,1997-04-26,116,0,check_ice_days,
 KMS4,Chateaguay (Lower),lake,United States,44.84,-74.04,1997-98,1997,yes,1997-12-02,1998-04-14,104,133,,
 KMS4,Chateaguay (Lower),lake,United States,44.84,-74.04,1998-99,1998,yes,1998-12-24,1999-04-09,99,106,,
 KMS4,Chateaguay (Lower),lake,United States,44.84,-74.04,1999-00,1999,yes,1999-12-18,2000-04-07,98,111,,
