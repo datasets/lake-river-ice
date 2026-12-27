@@ -1,4 +1,4 @@
-Japan's Lake Suwa failed to freeze in 11 of the 20 winters from 2000-01 to 2019-20. Before 1700 it is recorded as failing in 3 of 245 winters, or 15 of 257 if every winter without a reading was ice-free. The change is large either way. This dataset has the day the ice came, the day it went and the days of ice for about 840 lakes and river sites across the northern hemisphere, winter by winter.
+Japan's Lake Suwa failed to freeze in 11 of the 20 winters from 2000-01 to 2019-20. Before 1700 it is recorded as failing in just 3 of 245. This dataset has the day the ice came, the day it went and the days of ice for about 840 lakes and river sites across the northern hemisphere, winter by winter.
 
 ## What stands out
 
